@@ -39,21 +39,21 @@ const RegisterForm: React.FC = () => {
             return;
         }
 
+        // ✅ ВАЖНО: переводим radio value в то, что ты хочешь хранить в БД
+        const customer_type = customerType === "company" ? "ur" : "fiz";
+
         try {
             setLoading(true);
 
-            // На бэке у тебя POST /users/create принимает User:
-            // email, password_hash, is_admin
-            // Пароль отправляем как password_hash (сырой), а бэк хэширует BCrypt
             await api.post("/users/create", {
                 email: eMail,
-                password_hash: p1,
-                is_admin: false,
+                password_hash: p1,     // сырой пароль, бэк захеширует BCrypt
+                customer_type,         // ✅ новое поле
+                // is_admin: false,     // можно убрать, бэк всё равно ставит false
             });
 
             setMsg("Аккаунт создан ✅");
 
-            // очищаем только то, что реально нужно
             setName("");
             setEmail("");
             setPhone("");
@@ -72,6 +72,7 @@ const RegisterForm: React.FC = () => {
             setLoading(false);
         }
     };
+
 
     return (
         <div
