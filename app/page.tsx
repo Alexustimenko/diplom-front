@@ -447,6 +447,7 @@ export default function HomePage() {
                             <div className="home19-grid">
                                 {pageItems.map((p) => (
                                     <div key={p.product_id} className="home19-product">
+                                        <div className="home19-product-image">PHOTO</div>
                                         <div className="home19-product-title">{p.model}</div>
 
                                         <div className="home19-product-desc">{p.description ?? "—"}</div>
@@ -505,294 +506,309 @@ export default function HomePage() {
             </div>
 
             <style jsx global>{`
-        @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:wght@400;600;700&display=swap");
+                @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:wght@400;600;700&display=swap");
 
-        .home19-page {
-          min-height: 100vh;
-          font-family: "Cormorant Garamond", "Times New Roman", serif;
-          color: rgba(33, 15, 18, 0.92);
-          background: radial-gradient(1200px 800px at 12% 6%, rgba(185, 76, 92, 0.14), transparent 60%),
-            radial-gradient(900px 650px at 92% 10%, rgba(185, 76, 92, 0.1), transparent 62%),
-            radial-gradient(1100px 800px at 50% 115%, rgba(111, 31, 42, 0.08), transparent 58%),
-            linear-gradient(180deg, #fbf6f0, #fffaf6);
-          position: relative;
-        }
+                * {
+                    font-family: sans-serif;
+                }
+                body{
+                    background: #ffc000;
+                }
 
-        .home19-page::before {
-          content: "";
-          position: fixed;
-          inset: 0;
-          pointer-events: none;
-          background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.35), transparent 45%),
-            radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.25), transparent 45%),
-            repeating-radial-gradient(circle at 30% 40%, rgba(111, 31, 42, 0.03) 0 1px, transparent 1px 9px);
-          mix-blend-mode: multiply;
-          opacity: 0.35;
-        }
+                .home19-page {
+                    min-height: 100vh;
+                    font-family: sans-serif;
+                    
+                    background: #ff7c00;
+                    position: relative;
+                }
 
-        .home19-container {
-          position: relative;
-          z-index: 1;
-        }
+                .home19-page::before {
+                    content: "";
+                    position: fixed;
+                    inset: 0;
+                    pointer-events: none;
+                    background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.35), transparent 45%),
+                    radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.25), transparent 45%),
+                    repeating-radial-gradient(circle at 30% 40%, rgba(111, 31, 42, 0.03) 0 1px, transparent 1px 9px);
+                    mix-blend-mode: multiply;
+                    opacity: 0.35;
+                }
 
-        .home19-header {
-          display: flex;
-          justify-content: space-between;
-          gap: 12px;
-          align-items: center;
-          padding: 14px 16px;
-          border-radius: 22px;
-          background: rgba(255, 255, 255, 0.65);
-          border: 1px solid rgba(111, 31, 42, 0.14);
-          box-shadow: 0 18px 44px rgba(20, 8, 12, 0.1);
-          backdrop-filter: blur(6px);
-        }
+                .home19-container {
+                    position: relative;
+                    z-index: 1;
+                }
 
-        .home19-brand {
-          font-family: "Playfair Display", serif;
-          font-weight: 700;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          color: rgba(111, 31, 42, 0.92);
-          text-decoration: none;
-        }
+                .home19-header {
+                    display: flex;
+                    justify-content: space-between;
+                    gap: 12px;
+                    align-items: center;
+                    padding: 14px 16px;
+                    border-radius: 22px;
+                    background: rgba(255, 255, 255, 0.65);
+                    border: 1px solid rgba(111, 31, 42, 0.14);
+                    box-shadow: 0 18px 44px rgba(20, 8, 12, 0.1);
+                    backdrop-filter: blur(6px);
+                }
 
-        .home19-header-right {
-          display: flex;
-          gap: 10px;
-          align-items: center;
-          flex-wrap: wrap;
-          justify-content: flex-end;
-        }
+                .home19-brand {
 
-        .home19-input,
-        .home19-select {
-          border-radius: 16px;
-          border: 1px solid rgba(111, 31, 42, 0.16);
-          background: rgba(255, 250, 246, 0.86);
-          box-shadow: 0 12px 26px rgba(20, 8, 12, 0.06);
-          padding: 8px 10px;
-          outline: none;
-        }
+                    font-weight: 700;
+                    letter-spacing: 0.1em;
+                    text-transform: uppercase;
+                    color: #04859D;
+                    text-decoration: none;
+                }
 
-        .home19-input:focus,
-        .home19-select:focus {
-          border-color: rgba(185, 76, 92, 0.28);
-          box-shadow: 0 0 0 0.2rem rgba(185, 76, 92, 0.12), 0 12px 26px rgba(20, 8, 12, 0.06);
-        }
+                .home19-header-right {
+                    display: flex;
+                    gap: 10px;
+                    align-items: center;
+                    flex-wrap: wrap;
+                    justify-content: flex-end;
+                }
 
-        .home19-cartlink {
-          font-weight: 900;
-          letter-spacing: 0.06em;
-          text-transform: uppercase;
-          font-size: 0.82rem;
-          color: rgba(111, 31, 42, 0.92);
-          text-decoration: none;
-          padding: 8px 12px;
-          border-radius: 16px;
-          border: 1px solid rgba(111, 31, 42, 0.14);
-          background: rgba(255, 255, 255, 0.55);
-        }
+                .home19-input,
+                .home19-select {
+                    border-radius: 16px;
+                    border: 1px solid rgba(111, 31, 42, 0.16);
+                    background: rgba(255, 250, 246, 0.86);
+                    box-shadow: 0 12px 26px rgba(20, 8, 12, 0.06);
+                    padding: 8px 10px;
+                    outline: none;
+                }
 
-        .home19-divider {
-          height: 1px;
-          margin: 16px 0;
-          background: linear-gradient(90deg, transparent, rgba(111, 31, 42, 0.24), transparent);
-        }
+                .home19-input:focus,
+                .home19-select:focus {
+                    border-color: rgba(185, 76, 92, 0.28);
+                    box-shadow: 0 0 0 0.2rem rgba(185, 76, 92, 0.12), 0 12px 26px rgba(20, 8, 12, 0.06);
+                }
 
-        .home19-layout {
-          display: grid;
-          grid-template-columns: 320px 1fr;
-          gap: 20px;
-        }
+                .home19-cartlink {
+                    font-weight: 900;
+                    letter-spacing: 0.06em;
+                    text-transform: uppercase;
+                    font-size: 0.82rem;
+                    color: rgba(111, 31, 42, 0.92);
+                    text-decoration: none;
+                    padding: 8px 12px;
+                    border-radius: 16px;
+                    border: 1px solid rgba(111, 31, 42, 0.14);
+                    background: rgba(255, 255, 255, 0.55);
+                }
 
-        @media (max-width: 991px) {
-          .home19-layout {
-            grid-template-columns: 1fr;
-          }
-        }
+                .home19-divider {
+                    height: 1px;
+                    margin: 16px 0;
+                    background: linear-gradient(90deg, transparent, rgba(111, 31, 42, 0.24), transparent);
+                }
 
-        .home19-card {
-          border-radius: 22px;
-          background: radial-gradient(circle at 18% 10%, rgba(185, 76, 92, 0.12), transparent 55%),
-            rgba(255, 255, 255, 0.66);
-          box-shadow: 0 18px 44px rgba(20, 8, 12, 0.1), 0 0 0 1px rgba(111, 31, 42, 0.1);
-          border: 1px solid rgba(111, 31, 42, 0.14);
-          outline: 3px solid rgba(111, 31, 42, 0.06);
-          outline-offset: -12px;
-          backdrop-filter: blur(6px);
-          overflow: hidden;
-        }
+                .home19-layout {
+                    display: grid;
+                    grid-template-columns: 320px 1fr;
+                    gap: 20px;
+                }
 
-        .home19-cardhead {
-          padding: 14px 16px;
-          background: linear-gradient(180deg, rgba(250, 230, 232, 0.55), rgba(255, 255, 255, 0));
-          border-bottom: 1px solid rgba(111, 31, 42, 0.12);
-          font-family: "Playfair Display", serif;
-          font-weight: 700;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          color: rgba(111, 31, 42, 0.86);
-        }
+                @media (max-width: 991px) {
+                    .home19-layout {
+                        grid-template-columns: 1fr;
+                    }
+                }
 
-        .home19-cardtitle {
-          font-family: "Playfair Display", serif;
-          font-weight: 700;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-        }
+                .home19-card {
+                    border-radius: 6px;
+                    background: radial-gradient(circle at 18% 10%, rgba(185, 76, 92, 0.12), transparent 55%),
+                    rgba(255, 255, 255, 0.66);
+                    box-shadow: 0 18px 44px rgba(20, 8, 12, 0.1), 0 0 0 1px rgba(111, 31, 42, 0.1);
+                    border: 1px solid rgba(111, 31, 42, 0.14);
+                    outline: 3px solid rgba(111, 31, 42, 0.06);
+                    outline-offset: -12px;
+                    backdrop-filter: blur(6px);
+                    overflow: hidden;
+                }
 
-        .home19-cardbody {
-          padding: 16px;
-        }
+                .home19-cardhead {
+                    padding: 14px 16px;
+                    background: linear-gradient(180deg, rgba(250, 230, 232, 0.55), rgba(255, 255, 255, 0));
+                    border-bottom: 1px solid rgba(111, 31, 42, 0.12);
 
-        .home19-label {
-          font-weight: 900;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          font-size: 0.82rem;
-          color: rgba(111, 31, 42, 0.84);
-          margin-bottom: 6px;
-        }
+                    font-weight: 700;
+                    letter-spacing: 0.1em;
+                    text-transform: uppercase;
+                    color: rgba(111, 31, 42, 0.86);
+                }
 
-        .home19-error {
-          margin-top: 8px;
-          font-weight: 800;
-          color: rgba(170, 30, 50, 0.92);
-        }
+                .home19-cardtitle {
 
-        .home19-btn {
-          border-radius: 16px;
-          padding: 9px 12px;
-          font-weight: 900;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          font-size: 0.78rem;
-          border: 1px solid rgba(111, 31, 42, 0.16);
-          background: rgba(255, 255, 255, 0.65);
-          cursor: pointer;
-        }
+                    font-weight: 700;
+                    letter-spacing: 0.08em;
+                    text-transform: uppercase;
+                }
 
-        .home19-btn:hover {
-          transform: translateY(-1px);
-          filter: saturate(1.02);
-        }
+                .home19-cardbody {
+                    padding: 16px;
+                }
 
-        .home19-btn:disabled {
-          opacity: 0.55;
-          cursor: not-allowed;
-        }
+                .home19-label {
+                    font-weight: 900;
+                    letter-spacing: 0.08em;
+                    text-transform: uppercase;
+                    font-size: 0.82rem;
+                    color: rgba(111, 31, 42, 0.84);
+                    margin-bottom: 6px;
+                }
 
-        .home19-btn-primary {
-          color: #fff8f3;
-          border: 1px solid rgba(255, 255, 255, 0.22);
-          background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.22), transparent 56%),
-            linear-gradient(135deg, rgba(185, 76, 92, 0.92), rgba(111, 31, 42, 0.98));
-          box-shadow: 0 18px 36px rgba(20, 8, 12, 0.14), 0 0 0 2px rgba(111, 31, 42, 0.1);
-        }
+                .home19-error {
+                    margin-top: 8px;
+                    font-weight: 800;
+                    color: rgba(170, 30, 50, 0.92);
+                }
 
-        .home19-btn-ghost {
-          background: rgba(255, 255, 255, 0.55);
-        }
+                .home19-btn {
+                    border-radius: 6px;
+                    padding: 9px 12px;
+                    font-weight: 900;
+                    letter-spacing: 0.1em;
+                    text-transform: uppercase;
+                    font-size: 0.78rem;
+                    border: 1px solid rgba(111, 31, 42, 0.16);
+                    background: #04859D;
+                    cursor: pointer;
+                }
 
-        .home19-pager {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-        }
+                .home19-btn:hover {
+                    transform: translateY(-1px);
+                    filter: saturate(1.02);
+                }
 
-        .home19-pagertext {
-          font-weight: 900;
-          color: rgba(33, 15, 18, 0.72);
-        }
+                .home19-btn:disabled {
+                    opacity: 0.55;
+                    cursor: not-allowed;
+                }
 
-        .home19-grid {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 12px;
-        }
+                .home19-btn-primary {
+                    color: #fff8f3;
+                    border: 1px solid rgba(255, 255, 255, 0.22);
+                    background: #04859D;
+                    box-shadow: 0 18px 36px rgba(20, 8, 12, 0.14), 0 0 0 2px rgba(111, 31, 42, 0.1);
+                    font-family: sans-serif;
+                }
 
-        @media (max-width: 991px) {
-          .home19-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-          }
-        }
-        @media (max-width: 575px) {
-          .home19-grid {
-            grid-template-columns: 1fr;
-          }
-        }
+                .home19-btn-ghost {
+                    background: rgba(255, 255, 255, 0.55);
+                }
 
-        .home19-product {
-          border-radius: 18px;
-          background: rgba(255, 255, 255, 0.62);
-          border: 1px solid rgba(111, 31, 42, 0.14);
-          box-shadow: 0 12px 26px rgba(20, 8, 12, 0.08);
-          padding: 14px;
-          transition: transform 120ms ease;
-        }
+                .home19-pager {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                }
 
-        .home19-product:hover {
-          transform: translateY(-2px);
-        }
+                .home19-pagertext {
+                    font-weight: 900;
+                    color: rgba(33, 15, 18, 0.72);
+                }
 
-        .home19-product-title {
-          font-family: "Playfair Display", serif;
-          font-weight: 700;
-          letter-spacing: 0.02em;
-          color: rgba(33, 15, 18, 0.92);
-        }
+                .home19-grid {
+                    display: grid;
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    gap: 12px;
+                }
 
-        .home19-product-desc {
-          margin-top: 8px;
-          font-weight: 700;
-          font-size: 0.95rem;
-          color: rgba(33, 15, 18, 0.66);
-        }
+                @media (max-width: 991px) {
+                    .home19-grid {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                    }
+                }
 
-        .home19-product-price {
-          margin-top: 10px;
-          font-weight: 800;
-          color: rgba(33, 15, 18, 0.8);
-        }
+                @media (max-width: 575px) {
+                    .home19-grid {
+                        grid-template-columns: 1fr;
+                    }
+                }
 
-        .home19-product-old {
-          font-weight: 800;
-          opacity: 0.75;
-          text-decoration: line-through;
-        }
+                .home19-product {
+                    border-radius: 18px;
+                    background: rgba(255, 255, 255, 0.62);
+                    border: 1px solid rgba(111, 31, 42, 0.14);
+                    box-shadow: 0 12px 26px rgba(20, 8, 12, 0.08);
+                    padding: 14px;
+                    transition: transform 120ms ease;
+                }
 
-        .home19-product-actions {
-          margin-top: 12px;
-          display: flex;
-          gap: 10px;
-          align-items: center;
-          justify-content: space-between;
-          flex-wrap: wrap;
-        }
+                .home19-product:hover {
+                    transform: translateY(-2px);
+                }
 
-        .home19-link {
-          font-weight: 900;
-          letter-spacing: 0.06em;
-          text-transform: uppercase;
-          font-size: 0.78rem;
-          color: rgba(111, 31, 42, 0.92);
-          text-decoration: none;
-          padding: 8px 10px;
-          border-radius: 14px;
-          border: 1px solid rgba(111, 31, 42, 0.14);
-          background: rgba(255, 255, 255, 0.55);
-        }
+                .home19-product-image {
+                    width: 100%;
+                    height: 250px;
+                    background-color: #aca6a6;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    margin-bottom: 15px;
+                }
 
-        .home19-pagebtn-active {
-          background: rgba(250, 230, 232, 0.85);
-          border-color: rgba(111, 31, 42, 0.22);
-        }
+                .home19-product-title {
 
-        .w-100 {
-          width: 100%;
-        }
-      `}</style>
+                    font-weight: 700;
+                    letter-spacing: 0.02em;
+                    color: rgba(33, 15, 18, 0.92);
+                }
+
+                .home19-product-desc {
+                    margin-top: 8px;
+                    font-weight: 700;
+                    font-size: 0.95rem;
+                    color: rgba(33, 15, 18, 0.66);
+                }
+
+                .home19-product-price {
+                    margin-top: 10px;
+                    font-weight: 800;
+                    color: rgba(33, 15, 18, 0.8);
+                }
+
+                .home19-product-old {
+                    font-weight: 800;
+                    opacity: 0.75;
+                    text-decoration: line-through;
+                }
+
+                .home19-product-actions {
+                    margin-top: 12px;
+                    display: flex;
+                    gap: 10px;
+                    align-items: center;
+                    justify-content: space-between;
+                    flex-wrap: wrap;
+                }
+
+                .home19-link {
+                    font-weight: 900;
+                    letter-spacing: 0.06em;
+                    text-transform: uppercase;
+                    font-size: 0.78rem;
+                    color: rgba(111, 31, 42, 0.92);
+                    text-decoration: none;
+                    padding: 8px 10px;
+                    border-radius: 14px;
+                    border: 1px solid rgba(111, 31, 42, 0.14);
+                    background: rgba(255, 255, 255, 0.55);
+                }
+
+                .home19-pagebtn-active {
+                    background: rgba(250, 230, 232, 0.85);
+                    border-color: rgba(111, 31, 42, 0.22);
+                }
+
+                .w-100 {
+                    width: 100%;
+                }
+            `}</style>
         </div>
     );
 }
