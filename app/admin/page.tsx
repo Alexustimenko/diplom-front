@@ -3,6 +3,7 @@
 import type React from "react";
 import { useEffect, useMemo, useState } from "react";
 import api from "../../lib/api";
+import { useRouter } from "next/navigation";
 
 // ===================== TYPES =====================
 type Brand = { id_brand: number; name: string };
@@ -228,6 +229,7 @@ function smallErr(msg: string) {
 
 // ===================== PAGE =====================
 export default function AdminPage() {
+    const router = useRouter();
     // ---------- vintage styles ----------
     const panelStyle: React.CSSProperties = {
         background:
@@ -1301,6 +1303,24 @@ export default function AdminPage() {
                         <p className="small mb-0" style={{ color: "#d7b78a", letterSpacing: "0.06em" }}>
                             Магазин мебели ROLMARK
                         </p>
+                        <div className="mt-3 d-flex justify-content-center gap-2 flex-wrap">
+                            <button
+                                type="button"
+                                className="btn btn-sm"
+                                onClick={() => router.push("/admin-reports")}
+                                style={{
+                                    background: "linear-gradient(135deg, #d8a252, #8e5525)",
+                                    borderColor: "#b27636",
+                                    color: "#2b1204",
+                                    fontWeight: 900,
+                                    textTransform: "uppercase",
+                                    minWidth: 200,
+                                }}
+                            >
+                                Отчёты
+                            </button>
+                        </div>
+
                     </div>
 
                     {/* ===================== BRANDS PANEL ===================== */}
